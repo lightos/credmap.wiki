@@ -1,0 +1,44 @@
+# Credmap Wiki
+Welcome to the credmap wiki!
+
+## Site Template
+Here you will find the "site-template.xml" file which contains all possible tags that can be used in the XML file to perform a login on a website. A description of what each tag does can be found [below](https://github.com/lightos/credmap/wiki/#user-content-tags_description).
+
+```xml
+<properties>
+	<name value="" />
+	<description value="" />
+	<login_url value="" />
+	<valid_password value="" />
+	<invalid_http_status value="" />
+	<invalid_password value="" />
+	<invalid_account value="" />
+	<inactive_account value="" />
+	<custom_search value="" regex="" />
+	<captcha_flag value="" />
+	<valid_response_header value="" type="" />
+	<valid_user_header value="" />
+	<headers value="" />
+	<cookies value="" />
+	<user_agent value="" />
+	<username_or_email value="" />
+	<email_exception value="" />
+	<login_parameter value="" type="" />
+	<password_parameter value="" type="" />
+	<csrf_token_name value="" />
+	<csrf_url value="" />
+	<csrf_regex value="" />
+	<csrf_setcookie_regex value="" />
+	<csrf_start value="" />
+	<csrf_end value="" />
+	<data value="" />
+	<multiple_params value="">
+	    <param value="" regex="" type="" />
+	    <param value="" regex="" type="" />
+	    <param value="" regex="" type="" />
+	</multiple_params>
+</properties>
+```
+
+
+## Tags Description
