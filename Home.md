@@ -50,3 +50,24 @@ This tag is used to set a description of the site to be tested. This information
 
 ### Login_URL
 This tag is used to set the URL where the login request will be performed.
+
+### Valid_Password
+This tag can be used to set a string to be searched for in the login response when the supplied credentials are valid.
+
+### Invalid_HTTP_Status
+This tag can be used to set an HTTP status code to look for in the login response if the supplied credentials are invalid.
+
+### Invalid_Account
+This tag can be used to set a string to be searched for in the login response when the supplied user account does not exist on the website.
+
+### Inactive_Account
+This tag can be used to set a string to be searched for in the login response when the supplied user account has been disabled or is not active on the website.
+
+### Custom_Search
+This tag can be used to set a custom REGEX to be searched for in the login response. The "value" attribute is used to set the message that will be displayed on the console and the "regex" attribute to specify the REGEX pattern to match.
+
+### Inactive_Account
+This tag can be used to set a string to be searched for in the login response when the supplied user account has been disabled or is not active on the website.
+
+### Captcha_Flag
+This tag can be used to set a string to be searched for in the login response when a captcha has been detected.
