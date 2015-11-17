@@ -2,7 +2,7 @@
 Welcome to the credmap wiki!
 
 ## Site Template
-Here you will find the "site-template.xml" file which contains all possible tags that can be used in the XML file to perform a login on a website. A description of what each tag does can be found [below](https://github.com/lightos/credmap/wiki/#tags_description).
+Here you will find the "site-template.xml" file which contains all possible tags that can be used in the XML file to perform a login on a website. A description of what each tag does can be found [below](https://github.com/lightos/credmap/wiki/#tags-description).
 
 ```xml
 <properties>
