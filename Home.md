@@ -73,10 +73,10 @@ This tag can be used to set a custom REGEX to be searched for in the login respo
 `<custom_search value="Temporary server internal error." regex="Internal\sError\.\sPlease\stry\sagain\slater\." />`
 
 ### Captcha_Flag
-This tag can be used to set a string to be searched for in the login response when a captcha has been detected.
+Set a string to be searched for in the login response when a captcha has been detected.
 
 ### Valid_Response_Header
-This tag can be used to set a string to be searched for in the headers, and cookies when a valid login is performed. The specified string to look for is set via the "value" attribute which can be a normal string or a REGEX pattern. The "type" attribute must be set to "regex" for REGEX matching.
+Set a string to be searched for in the headers, and cookies when a valid login is performed. The specified string to look for is set via the "value" attribute which can be a normal string or a REGEX pattern. The "type" attribute must be set to "regex" for REGEX matching.
 
 **Examples**  
 *Normal Search*  
@@ -86,3 +86,13 @@ This tag can be used to set a string to be searched for in the headers, and cook
 `<valid_response_header value="sess-at-main=&quot;[^&quot;]+&quot;" type="regex" />`  
 
 ### Custom_Response_Header
+Set a custom message to be displayed when a specified header is detected in the login response. The custom message is specified via the "msg" attribute and the header to look for is specified via the "value" attribute.
+
+**Example**  
+*HTML RESPONSE*  
+`Set-Cookie: USERSESSION=zmj8otarj3rljdlq3n3p9i2ci1; path=/; domain=.example.com`  
+
+*XML*  
+`<custom_response_header value="USERSESSION" msg="The provided user exists, but the password was incorrect!" />`  
+
+[Reference](https://github.com/lightos/credmap/blob/master/websites/imgur.com.xml#l8)
