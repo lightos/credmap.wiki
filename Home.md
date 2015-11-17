@@ -17,7 +17,7 @@ Here you will find the "site-template.xml" file which contains all possible tags
 	<custom_search value="" regex="" />
 	<captcha_flag value="" />
 	<valid_response_header value="" type="" />
-	<valid_user_header value="" />
+	<custom_response_header value="" msg="" />
 	<headers value="" />
 	<cookies value="" />
 	<user_agent value="" />
@@ -38,8 +38,7 @@ Here you will find the "site-template.xml" file which contains all possible tags
 	    <param value="" regex="" type="" />
 	</multiple_params>
 </properties>
-```
-
+```  
 
 ## Tags Description
 ### Name
@@ -79,15 +78,11 @@ This tag can be used to set a string to be searched for in the login response wh
 ### Valid_Response_Header
 This tag can be used to set a string to be searched for in the headers, and cookies when a valid login is performed. The specified string to look for is set via the "value" attribute which can be a normal string or a REGEX pattern. The "type" attribute must be set to "regex" for REGEX matching.
 
-**Examples**
+**Examples**  
+*Normal Search*  
+`<valid_response_header value="session=" />`  
 
-*Normal Search*
+*REGEX search*  
+`<valid_response_header value="sess-at-main=&quot;[^&quot;]+&quot;" type="regex" />`  
 
-
-`<valid_response_header value="session=" />`
-
-
-*REGEX search*
-
-
-`<valid_response_header value="sess-at-main=&quot;[^&quot;]+&quot;" type="regex" />`
+### Custom_Response_Header
