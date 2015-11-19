@@ -318,7 +318,7 @@ X-Requested-With: XMLHttpRequest
 > __XML__
 > ```xml
 <csrf_token_name value="CSRFToken" />
-<headers value="Referer=https://example.com/;X-CSRFToken=;X-Requested-With=XMLHttpRequest" />
+<headers value="Referer=https://example.com/\nX-CSRFToken=\nX-Requested-With=XMLHttpRequest" />
 ```  
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/instagram.com.xml#l11)*  
