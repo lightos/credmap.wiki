@@ -1,8 +1,8 @@
 # Credmap Wiki
-Welcome to the credmap wiki!
+Welcome to the credmap wiki! Here you will find information regarding the XML structure used to login into different websites. This information will provide you with all the necessary details required to create a login for a website of your choosing.
 
 ## Site Template
-Here you will find the "site-template.xml" file which contains all possible tags that can be used in the XML file to perform a login on a website. A description of what each tag does can be found [below](https://github.com/lightos/credmap/wiki/#tags-description).
+The "site-template.xml" file which contains all possible tags that can be used in the XML file to perform a login on a website. A description of what each tag does can be found [below](https://github.com/lightos/credmap/wiki/#tags-description).
 
 ```xml
 <properties>
@@ -215,3 +215,110 @@ Specify if the website uses a "username", "email" or "both" for login.
 ```  
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l9)*  
+
+### Email_Exception
+Generally the username is used in cases where a website requires a domain specific e-mail to login. However, the e-mail address can be used instead if the hostname matches the one specified under the "value" attribute of this tag. The "value" attribute uses REGEX for its matching.
+
+In the following example, the e-mail "johndoe1@example.com" is used instead of the user "johndoe".
+
+> **Example**  
+> __Cmdline Args__  
+> `--username johndoe --email johndoe1@example.com`  
+> __XML__  
+> ```xml
+<email_exception value="@example\."/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/yahoo.com.xml#l11)*  
+
+### Login_Parameter
+Set the parameter in the HTTP POST login request where the specified username or email will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
+
+> **Examples**  
+> __POST data__  
+> `login=johndoe1@example.com&remember_me=0`  
+> __XML__ (Normal Type)  
+> ```xml
+<login_parameter value="login"/>
+<data value="login=&amp;remember_me=0"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#l10)*  
+
+> __POST data__  
+> `{"username_or_email":"johndoe1@example.com","remember_me":"0"}`  
+> __XML__ (JSON Type)  
+> ```xml
+<login_parameter value="username_or_email" type="json" />
+<data value="{&quot;username_or_email&quot;:&quot;&quot;,&quot;remember_me&quot;:&quot;0&quot;}"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l11)*  
+
+### Password_Parameter
+Set the parameter in the HTTP POST login request where the specified password will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
+
+> **Examples**  
+> __POST data__  
+> `password=abc123&remember_me=0`  
+> __XML__ (Normal Type)  
+> ```xml
+<password_parameter value="password"/>
+<data value="password=&amp;remember_me=0"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#l11)*  
+
+> __POST data__  
+> `{"password":"abc123","remember_me":"0"}`  
+> __XML__ (JSON Type)  
+> ```xml
+<password_parameter value="password" type="json" />
+<data value="{&quot;password&quot;:&quot;&quot;,&quot;remember_me&quot;:&quot;0&quot;}"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l12)*  
+
+
+### Time_Parameter
+Set the current time in the specified parameter. The time-format can be specified through the "type" attribute which currently supports "epoch" time.
+
+> **Example**  
+> __POST data__  
+> `time_stamp=1447948386&remember_me=0`  
+> __XML__ (Epoch Type)  
+> ```xml
+<time_parameter value="time_stamp" type="epoch" />
+<data value="time_stamp=&amp;remember_me=0"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#l11)*  
+
+
+### CSRF_Token_Name
+Set the name of the CSRF parameter if available for the token to be placed in the login request. This token will first be retrieved from the URL specified in the "csrf_url" tag and extracted using the "csrf_regex" or "csrf_start" and "csrf_end" tags. The token can be placed in a POST data parameter, in a cookie or in a header.
+
+> **Examples**  
+> __POST data__  
+> `authenticity_token=5b404f7b7f90dc67708635fc8dd34536&remember_me=0`  
+> __XML__
+> ```xml
+<csrf_token_name value="authenticity_token" />
+<data value="authenticity_token=&amp;remember_me=0"/>
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l12)*  
+
+> __HTTP Request Headers__  
+> ```
+Referer: https://example.com
+X-CSRFToken: 5b404f7b7f90dc67708635fc8dd34536
+X-Requested-With: XMLHttpRequest
+```  
+> __XML__
+> ```xml
+<csrf_token_name value="CSRFToken" />
+<headers value="Referer=https://example.com/;X-CSRFToken=;X-Requested-With=XMLHttpRequest" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/instagram.com.xml#l11)*  
