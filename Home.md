@@ -163,7 +163,7 @@ Set a custom message to be displayed when a specified header is detected in the 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/imgur.com.xml#l8)*
   
 ### Headers
-Set additional headers to be sent with the login request. Each header should be separated by a semi-colon.
+Set additional headers to be sent with the login request. Each header should be separated by a newline "\n".
 
 > **HTTP Request Header**  
 > ```
@@ -174,7 +174,7 @@ Referer: https://example.com/log_in
 > **Example**  
 > __XML__  
 > ```xml
-<headers value="X-Requested-With=XMLHttpRequest;Referer=https://example.com/log_in" />
+<headers value="X-Requested-With=XMLHttpRequest\nReferer=https://example.com/log_in" />
 ```  
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/vimeo.com.xml#l7)*
