@@ -151,10 +151,10 @@ Set a string to be searched for in the headers, and cookies when a valid login i
 ### Custom_Response_Header
 Set a custom message to be displayed when a specified header is detected in the login response. The custom message is specified via the "msg" attribute and the header to look for is specified via the "value" attribute.
 
+**Example**  
 > **HTTP Response Header**  
 > `Set-Cookie: USERSESSION=zmj8otarj3rljdlq3n3p9i2ci1; path=/; domain=.example.com`  
 
-> **Example**  
 > __XML__  
 > ```xml
 <custom_response_header value="USERSESSION" msg="The provided user exists, but the password was incorrect!" />
@@ -165,13 +165,13 @@ Set a custom message to be displayed when a specified header is detected in the 
 ### Headers
 Set additional headers to be sent with the login request. Each header should be separated by a newline "\n".
 
+**Example**  
 > **HTTP Request Header**  
 > ```
 X-Requested-With: XMLHttpRequest;
 Referer: https://example.com/log_in
 ```  
 
-> **Example**  
 > __XML__  
 > ```xml
 <headers value="X-Requested-With=XMLHttpRequest\nReferer=https://example.com/log_in" />
@@ -182,10 +182,10 @@ Referer: https://example.com/log_in
 ### Cookies
 Set additional cookies to be sent with the login request. Each cookie should be separated by an ampersand.
 
+**Example**  
 > **HTTP Request Header**  
 > `Cookies: locale=en_US; path=/; domain=.example.com`  
 
-> **Example**  
 > __XML__  
 > ```xml
 <cookies value="locale=en_US" />
@@ -196,10 +196,10 @@ Set additional cookies to be sent with the login request. Each cookie should be 
 ### User_Agent
 Specify a user-agent to be used only for the specific website.
 
+**Example** 
 > **HTTP Request Header**  
 > `Cookies: locale=en_US; path=/; domain=.example.com`  
-
-> **Example**  
+ 
 > __XML__  
 > ```xml
 <user_agent value="Mozilla/4.0 (compatible; MSIE 4.0; Windows 98 )" />
@@ -208,7 +208,7 @@ Specify a user-agent to be used only for the specific website.
 ### Username_Or_Email
 Specify if the website uses a "username", "email" or "both" for login.
 
-> **Example**  
+**Example**  
 > __XML__  
 > ```xml
 <username_or_email value="both" />
@@ -221,7 +221,7 @@ Generally the username is used in cases where a website requires a domain specif
 
 In the following example, the e-mail "johndoe1@example.com" is used instead of the user "johndoe".
 
-> **Example**  
+**Example**  
 > __Cmdline Args__  
 > `--username johndoe --email johndoe1@example.com`  
 > __XML__  
@@ -234,7 +234,7 @@ In the following example, the e-mail "johndoe1@example.com" is used instead of t
 ### Login_Parameter
 Set the parameter in the HTTP POST login request where the specified username or email will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
 
-> **Examples**  
+**Examples**  
 > __POST data__  
 > `login=johndoe1@example.com&remember_me=0`  
 > __XML__ (Normal Type)  
@@ -258,7 +258,7 @@ Set the parameter in the HTTP POST login request where the specified username or
 ### Password_Parameter
 Set the parameter in the HTTP POST login request where the specified password will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
 
-> **Examples**  
+**Examples**  
 > __POST data__  
 > `password=abc123&remember_me=0`  
 > __XML__ (Normal Type)  
@@ -283,7 +283,7 @@ Set the parameter in the HTTP POST login request where the specified password wi
 ### Time_Parameter
 Set the current time in the specified parameter. The time-format can be specified through the "type" attribute which currently supports "epoch" time.
 
-> **Example**  
+**Example**  
 > __POST data__  
 > `time_stamp=1447948386&remember_me=0`  
 > __XML__ (Epoch Type)  
@@ -298,7 +298,7 @@ Set the current time in the specified parameter. The time-format can be specifie
 ### CSRF_Token_Name
 Set the name of the CSRF parameter if available for the token to be placed in the login request. This token will first be retrieved from the URL specified in the "csrf_url" tag and extracted using the "csrf_regex" or "csrf_start" and "csrf_end" tags. The token can be placed in a POST data parameter, in a cookie or in a header.
 
-> **Examples**  
+**Examples**  
 > __POST data__  
 > `authenticity_token=5b404f7b7f90dc67708635fc8dd34536&remember_me=0`  
 > __XML__
@@ -322,3 +322,114 @@ X-Requested-With: XMLHttpRequest
 ```  
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/instagram.com.xml#l11)*  
+
+### CSRF_URL
+Set the URL where the CSRF Token should be fetched from.
+
+**Example**  
+> __XML__
+> ```xml
+<csrf_url value="https://example.com/login" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l13)*  
+
+### CSRF_REGEX
+Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX. Those who are not comfortable with REGEX can take a look at "CSRF_Start" and "CSRF_End" below as a replacement for "CSRF_REGEX".
+
+**Example**  
+> __HTML Response__
+> ```html
+<input type="hidden" name="csrf_token" value="5b404f7b7f90dc67708635fc8dd34536" />   
+```  
+> __XML__
+> ```xml
+<csrf_regex value="name=&quot;csrf_token&quot;\svalue=&quot;(?P&lt;token&gt;[^&quot;]*)&quot;" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l14)*  
+
+### CSRF_SetCookie_REGEX
+Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX.
+
+**Example**  
+> **HTTP Response Header**  
+> `Set-Cookie: CSRF_TOKEN=5b404f7b7f90dc67708635fc8dd34536; path=/; domain=.example.com`  
+
+> __XML__
+> ```xml
+<csrf_setcookie_regex value="CSRF_TOKEN=(?P&lt;token&gt;.{32}" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l15)*  
+
+### CSRF_Start / CSRF_End
+Set a string to specify where the CSRF token begins and ends. 
+
+**Example**  
+> __HTML Response__
+> ```html
+<input type="hidden" name="csrf_token" value="5b404f7b7f90dc67708635fc8dd34536" />
+```   
+
+> __XML__
+> ```xml
+<csrf_start value="type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;" />
+<csrf_end value="&quot; /&gt;" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l12l13)*  
+
+### Data
+Set the parameters for a POST request. Leave the values for the username, password and CSRF parameters empty and they will be filled in automatically based on the specified values in the "login_parameter", "password_parameter", and "csrf_token_name" tags.
+
+**Example**  
+> __HTML Response__
+> ```html
+<form action="login.php" method="post">
+    <input type="text" name="login" value="" />
+    <input type="password" name="password" value="" />
+    <input type="checkbox" name="remember_me" value="1" />
+    <input type="hidden" name="csrf_token" value="5b404f7b7f90dc67708635fc8dd34536" />
+    <input type="submit" value="Submit">
+</form>
+```  
+
+> __XML__
+> ```xml
+<data value="login=&amp;password=&amp;csrf_token=&amp;remember_me=0&amp;submit=Submit" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l14)*  
+
+### Multi_Params
+Set multiple parameters to be sent along the login request. The "multi_param" tag uses the "value" attribute to specify a "URL" where to fetch the parameters to be sent with the login request. Each parameter is specified in it's own child tag "param" which can requires the attribute "value" and optionally "regex" and type".
+
+By default, if only the "value" attribute is set, credmap will automatically look within HTML tags with name="value" and use the content of this tag's "value" attribute. If the "regex" attribute is specified, credmap will match the REGEX value specified and either grab the group named <?Pvalue> if available, otherwise it will use the first matching group.
+
+The "type" attribute can be used to specify where in the HTTP Request this value should be replaced. By default, it replaces the parameters in the HTTP POST request, however "cookie" and "header" are also valid values for this attribute.
+
+**Example**  
+> __HTML Response__
+> ```html
+<form action="login.php" method="post">
+    <input type="text" name="login" value="" />
+    <input type="password" name="password" value="" />
+    <input type="checkbox" name="remember_me" value="1" />
+    <input type="hidden" name="csrf_token" value="5b404f7b7f90dc67708635fc8dd34536" />
+    <input type="hidden" name="required_txt" value="f298r2jo1lccxoicvjuify2" />
+    <input type="hidden" name="time_stamp" value="10:10:32" />
+    <input type="submit" value="Submit">
+</form>
+```  
+
+> __XML__
+> ```xml
+<multiple_params value="http://example.com/login" />
+    <param value="required_txt" type="data" />
+    <param value="time_stamp" regex="name=&quot;time_stamp&quot;\svalue=&quot;(?P&lt;value&gt;[^&quot;]*)" />
+</multiple_params>
+<data value="login=&amp;password=&amp;csrf_token=&amp;remember_me=0&amp;submit=Submit&amp;time_stamp=&amp;required_txt=" />
+```  
+
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/amazon.com.xml#l14-l26)*  
