@@ -68,7 +68,7 @@ Set a string to be searched for in the login response when the supplied credenti
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l5)*  
   
 ### Invalid_HTTP_Status
-Set an HTTP status code to look for in the login response via the "value" attribute. If the specified status code is detected, the program will output "Credentials were incorrect.", unless a custom message is set via the "msg" attribute.
+Set an HTTP status code via the "value" attribute to be matched in any HTTP response. If the specified status code is detected, the program will output "Credentials were incorrect.", unless a custom message is set via the "msg" attribute.
 
 **Example**  
 > **XML**  
