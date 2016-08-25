@@ -28,7 +28,7 @@ The "site-template.xml" file which contains all possible tags that can be used i
 	<csrf_token_name value="" />
 	<csrf_url value="" />
 	<csrf_regex value="" />
-	<csrf_setcookie_regex value="" />
+	<csrf_setcookie value="" />
 	<csrf_start value="" />
 	<csrf_end value="" />
 	<data value="" />
@@ -296,7 +296,7 @@ Set the current time in the specified parameter. The time-format can be specifie
 
 
 ### CSRF_Token_Name
-Set the name of the CSRF parameter if available for the token to be placed in the login request. This token will first be retrieved from the URL specified in the "csrf_url" tag and extracted using the "csrf_regex" or "csrf_start" and "csrf_end" tags. The token can be placed in a POST data parameter, in a cookie or in a header.
+Set the name of the CSRF parameter if available for the token to be placed in the login request. This token will first be retrieved from the URL specified in the "csrf_url" tag and extracted using either the "csrf_regex", "csrf_setcookie", or "csrf_start" and "csrf_end" tags. The token can be placed in a POST data parameter, in a cookie or in a header.
 
 **Examples**  
 > __POST data__  
@@ -349,7 +349,7 @@ Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". Th
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l14)*  
 
-### CSRF_SetCookie_REGEX
+### CSRF_SetCookie
 Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX.
 
 **Example**  
@@ -358,7 +358,7 @@ Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_
 
 > __XML__
 > ```xml
-<csrf_setcookie_regex value="CSRF_TOKEN=(?P&lt;token&gt;.{32}" />
+<csrf_setcookie value="CSRF_TOKEN=(?P&lt;token&gt;.{32}" />
 ```  
 
 > *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l15)*  
