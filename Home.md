@@ -152,14 +152,14 @@ Set a string to be searched for in the headers, and cookies when a valid login i
 > <valid_response_header value="session=" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/ebay.com.xml#L6)*  
   
 > **XML (REGEX search)**
 > ```xml
 <valid_response_header value="session=&quot;[^&quot;]+&quot;" type="regex" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L8)*  
   
 ### Custom_Response_Header
 Set a custom message to be displayed when a specified header is detected in the login response. The custom message is specified via the "msg" attribute and the header to look for is specified via the "value" attribute.
@@ -227,7 +227,7 @@ Specify if the website uses a "username", "email" or "both" for login.
 <username_or_email value="both" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L9)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L10)*  
 
 ### Email_Exception
 Generally the username is used in cases where a website requires a domain specific e-mail to login. However, the e-mail address can be used instead if the hostname matches the one specified under the "value" attribute of this tag. The "value" attribute uses REGEX for its matching.
@@ -305,7 +305,7 @@ Set the current time in the specified parameter. The time-format can be specifie
 <data value="time_stamp=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L13)*  
 
 
 ### CSRF_Token_Name
@@ -320,7 +320,7 @@ Set the name of the CSRF parameter if available for the token to be placed in th
 <data value="authenticity_token=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L12)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L13)*  
 
 > __HTTP Request Headers__  
 > ```
@@ -345,7 +345,7 @@ Set the URL where the CSRF Token should be fetched from.
 <csrf_url value="https://example.com/login" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L13)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L14)*  
 
 ### CSRF_REGEX
 Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX. Those who are not comfortable with REGEX can take a look at "CSRF_Start" and "CSRF_End" below as a replacement for "CSRF_REGEX".
@@ -360,7 +360,7 @@ Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". Th
 <csrf_regex value="name=&quot;csrf_token&quot;\svalue=&quot;(?P&lt;token&gt;[^&quot;]*)&quot;" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L14)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L15)*  
 
 ### CSRF_SetCookie
 Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX.
