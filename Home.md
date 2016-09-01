@@ -56,7 +56,7 @@ Set the URL where the login request will be sent to.
 > ```xml
 <login_url value="http://www.example.com/login.php" />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/bitbucket.org.xml#l4)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/bitbucket.org.xml#L4)*  
   
 ### Valid_Password
 Set a string to be searched for in the login response when the supplied credentials are valid.
@@ -66,7 +66,7 @@ Set a string to be searched for in the login response when the supplied credenti
 > ```xml
 <valid_password value="Sign Out" />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l5)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#L5)*  
 
 
 ### Valid_HTTP_Status
@@ -77,7 +77,7 @@ Set an HTTP status code via the "value" attribute to be matched in any HTTP resp
 > ```xml
 <valid_http_status value="4**" />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/soundcloud.com.xml#l5)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/soundcloud.com.xml#L5)*  
   
 
 ### Invalid_HTTP_Status
@@ -88,7 +88,7 @@ Set an HTTP status code via the "value" attribute to be matched in any HTTP resp
 > ```xml
 <invalid_http_status value="503" msg="All of the servers are busy right now." />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/reddit.com.xml#l6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/reddit.com.xml#L6)*  
   
 ### Invalid_Password
 Set a string to be searched for in the login response when the supplied credentials are invalid.
@@ -98,7 +98,7 @@ Set a string to be searched for in the login response when the supplied credenti
 > ```xml
 <invalid_password value="Invalid username/email or password" />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/ebay.com.xml#l5)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/ebay.com.xml#L5)*  
     
 ### Invalid_Account
 Set a string to be searched for in the login response when the supplied user account does not exist on the website.
@@ -106,9 +106,9 @@ Set a string to be searched for in the login response when the supplied user acc
 **Example**  
 > **XML**  
 > ```xml
-<invalid_account value="There is no user by the name " />
+<invalid_account value="There is no user by the name" />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l7)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#L7)*  
     
 ### Inactive_Account
 Set a string to be searched for in the login response when the supplied user account has been disabled or is not active on the website.
@@ -118,7 +118,7 @@ Set a string to be searched for in the login response when the supplied user acc
 > ```xml
 <inactive_account value="Your account is inactive." />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#l6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#L6)*  
   
 ### Custom_Search
 Set a custom REGEX to be searched for in the login response. The "value" attribute is used to set the message that will be displayed on the console and the "regex" attribute to specify the REGEX pattern to match.
@@ -128,7 +128,7 @@ Set a custom REGEX to be searched for in the login response. The "value" attribu
 > ```xml
 <custom_search value="Temporary server internal error." regex="Internal\sError\.\sPlease\stry\sagain\slater\." />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/en.wikipedia.org.xml#l9)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/en.wikipedia.org.xml#L9)*  
   
 ### Captcha_Flag
 Set a string to be searched for in the login response when a captcha has been detected.
@@ -138,7 +138,7 @@ Set a string to be searched for in the login response when a captcha has been de
 > ```xml
 <captcha_flag value="Please fill out a captcha." />
 ```  
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/amazon.com.xml#l9)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/amazon.com.xml#L9)*  
   
 ### Valid_Response_Header
 Set a string to be searched for in the headers, and cookies when a valid login is performed. The specified string to look for is set via the "value" attribute which can be a normal string or a REGEX pattern. The "type" attribute must be set to "regex" for REGEX matching.
@@ -152,14 +152,14 @@ Set a string to be searched for in the headers, and cookies when a valid login i
 > <valid_response_header value="session=" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#l6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L6)*  
   
 > **XML (REGEX search)**
 > ```xml
 <valid_response_header value="session=&quot;[^&quot;]+&quot;" type="regex" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#l6)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L6)*  
   
 ### Custom_Response_Header
 Set a custom message to be displayed when a specified header is detected in the login response. The custom message is specified via the "msg" attribute and the header to look for is specified via the "value" attribute.
@@ -173,7 +173,7 @@ Set a custom message to be displayed when a specified header is detected in the 
 <custom_response_header value="USERSESSION" msg="The provided user exists, but the password was incorrect!" />
 ```    
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/imgur.com.xml#l8)*
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/imgur.com.xml#L8)*
   
 ### Headers
 Set additional headers to be sent with the login request. Each header should be separated by a newline "\n".
@@ -190,7 +190,7 @@ Referer: https://example.com/log_in
 <headers value="X-Requested-With=XMLHttpRequest\nReferer=https://example.com/log_in" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/vimeo.com.xml#l7)*
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/vimeo.com.xml#L7)*
   
 ### Cookies
 Set additional cookies to be sent with the login request. Each cookie should be separated by an ampersand.
@@ -204,7 +204,7 @@ Set additional cookies to be sent with the login request. Each cookie should be 
 <cookies value="locale=en_US" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/facebook.com.xml#l8)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/facebook.com.xml#L8)*  
 
 ### User_Agent
 Specify a user-agent to be used only for the specific website.
@@ -227,7 +227,7 @@ Specify if the website uses a "username", "email" or "both" for login.
 <username_or_email value="both" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l9)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L9)*  
 
 ### Email_Exception
 Generally the username is used in cases where a website requires a domain specific e-mail to login. However, the e-mail address can be used instead if the hostname matches the one specified under the "value" attribute of this tag. The "value" attribute uses REGEX for its matching.
@@ -242,7 +242,7 @@ In the following example, the e-mail "johndoe1@example.com" is used instead of t
 <email_exception value="@example\."/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/yahoo.com.xml#l11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/yahoo.com.xml#L11)*  
 
 ### Login_Parameter
 Set the parameter in the HTTP POST login request where the specified username or email will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
@@ -256,7 +256,7 @@ Set the parameter in the HTTP POST login request where the specified username or
 <data value="login=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#l10)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#L10)*  
 
 > __POST data__  
 > `{"username_or_email":"johndoe1@example.com","remember_me":"0"}`  
@@ -266,7 +266,7 @@ Set the parameter in the HTTP POST login request where the specified username or
 <data value="{&quot;username_or_email&quot;:&quot;&quot;,&quot;remember_me&quot;:&quot;0&quot;}"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#L11)*  
 
 ### Password_Parameter
 Set the parameter in the HTTP POST login request where the specified password will be placed. This tag also accepts the "type" attribute which currently supports "JSON" in the event that the POST data is formatted as such.
@@ -280,7 +280,7 @@ Set the parameter in the HTTP POST login request where the specified password wi
 <data value="password=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#l11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pastebin.com.xml#L11)*  
 
 > __POST data__  
 > `{"password":"abc123","remember_me":"0"}`  
@@ -290,7 +290,7 @@ Set the parameter in the HTTP POST login request where the specified password wi
 <data value="{&quot;password&quot;:&quot;&quot;,&quot;remember_me&quot;:&quot;0&quot;}"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l12)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#L12)*  
 
 
 ### Time_Parameter
@@ -305,7 +305,7 @@ Set the current time in the specified parameter. The time-format can be specifie
 <data value="time_stamp=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#l11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/skype.com.xml#L11)*  
 
 
 ### CSRF_Token_Name
@@ -320,7 +320,7 @@ Set the name of the CSRF parameter if available for the token to be placed in th
 <data value="authenticity_token=&amp;remember_me=0"/>
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l12)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L12)*  
 
 > __HTTP Request Headers__  
 > ```
@@ -334,7 +334,7 @@ X-Requested-With: XMLHttpRequest
 <headers value="Referer=https://example.com/\nX-CSRFToken=\nX-Requested-With=XMLHttpRequest" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/instagram.com.xml#l11)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/instagram.com.xml#L11)*  
 
 ### CSRF_URL
 Set the URL where the CSRF Token should be fetched from.
@@ -345,7 +345,7 @@ Set the URL where the CSRF Token should be fetched from.
 <csrf_url value="https://example.com/login" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l13)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L13)*  
 
 ### CSRF_REGEX
 Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX. Those who are not comfortable with REGEX can take a look at "CSRF_Start" and "CSRF_End" below as a replacement for "CSRF_REGEX".
@@ -360,7 +360,7 @@ Set a REGEX to match the CSRF token from the HTML response of the "CSRF_URL". Th
 <csrf_regex value="name=&quot;csrf_token&quot;\svalue=&quot;(?P&lt;token&gt;[^&quot;]*)&quot;" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#l14)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/groupon.com.xml#L14)*  
 
 ### CSRF_SetCookie
 Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_URL". The token must be grouped with (?P<token>) or simply have it be the first matching group in the REGEX.
@@ -374,7 +374,7 @@ Set a REGEX to match the CSRF token from a cookie set when requesting the "CSRF_
 <csrf_setcookie value="CSRF_TOKEN=(?P&lt;token&gt;.{32}" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#l15)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/pinterest.com.xml#L15)*  
 
 ### CSRF_Start / CSRF_End
 Set a string to specify where the CSRF token begins and ends. 
@@ -391,7 +391,7 @@ Set a string to specify where the CSRF token begins and ends.
 <csrf_end value="&quot; /&gt;" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l12l13)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#L12L13)*  
 
 ### Data
 Set the parameters for a POST request. Leave the values for the username, password and CSRF parameters empty and they will be filled in automatically based on the specified values in the "login_parameter", "password_parameter", and "csrf_token_name" tags.
@@ -413,7 +413,7 @@ Set the parameters for a POST request. Leave the values for the username, passwo
 <data value="login=&amp;password=&amp;csrf_token=&amp;remember_me=0&amp;submit=Submit" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#l14)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/github.com.xml#L14)*  
 
 ### Multi_Params
 Set multiple parameters to be sent along the login request. The "multi_param" tag uses the "value" attribute to specify a "URL" where to fetch the parameters to be sent with the login request. Each parameter is specified in it's own child tag "param" which can requires the attribute "value" and optionally "regex" and type".
@@ -445,4 +445,4 @@ The "type" attribute can be used to specify where in the HTTP Request this value
 <data value="login=&amp;password=&amp;csrf_token=&amp;remember_me=0&amp;submit=Submit&amp;time_stamp=&amp;required_txt=" />
 ```  
 
-> *[Reference](https://github.com/lightos/credmap/blob/master/websites/amazon.com.xml#l14-l26)*  
+> *[Reference](https://github.com/lightos/credmap/blob/master/websites/amazon.com.xml#L14-L26)*  
